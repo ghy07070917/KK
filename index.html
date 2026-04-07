@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古希腊英雄人格测试</title>
+    <style>
+        /* 全局清新风格设置 */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(120deg, #e0f2f1 0%, #a7ffeb 100%); /* 清新的薄荷绿渐变背景 */
+            color: #455a64; /* 柔和的深灰蓝色字体 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(167, 255, 235, 0.4); /* 柔和的阴影 */
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00695c; /* 深青色标题 */
+            margin-top: 0;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* 欢迎页面样式 */
+        #welcome {
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .welcome-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .intro-text {
+            line-height: 1.8;
+            color: #78909c;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        /* 按钮通用样式 - 清新风格 */
+        button {
+            background: #66bb6a; /* 柔和的草绿色 */
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 187, 106, 0.3);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #4caf50;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 187, 106, 0.4);
+        }
+
+        /* 答题页面样式 */
+        #quiz {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background-color: #f1f8e9;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #81c784;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: #fafafa;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #e8f5e9;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #263238;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            color: #546e7a;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: #a5d6a7;
+            background: #f1f8e9;
+            color: #2e7d32;
+        }
+
+        .selected {
+            border-color: #66bb6a;
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(102, 187, 106, 0.2);
+        }
+
+        /* 结果页面样式 */
+        #result {
+            display: none;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero-image {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #c8e6c9;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .hero-name {
+            font-size: 2.2em;
+            color: #00695c;
+            margin: 10px 0;
+            font-weight: 300;
+        }
+
+        .mbti-badge {
+            display: inline-block;
+            background: #b2dfdb;
+            color: #004d40;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .analysis {
+            text-align: left;
+            line-height: 1.9;
+            padding: 30px;
+            background: #f9fbe7; /* 极淡的黄绿色背景 */
+            border-radius: 15px;
+            color: #556b2f;
+            border-left: 5px solid #9ccc65;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 1. 欢迎页面 -->
+        <div id="welcome">
+            <span class="welcome-icon">🏛️</span>
+            <h1>探寻你的英雄原型</h1>
+            <p class="intro-text">
+                在古希腊神话的浩瀚星空中，每一位英雄都拥有独特的灵魂。<br>
+                是智谋超群的奥德修斯？还是英勇无畏的阿喀琉斯？<br>
+                通过15道精选测试，穿越时空，遇见你的精神图腾。
+            </p>
+            <button onclick="startTest()">开始探索</button>
+        </div>
+
+        <!-- 2. 答题页面 -->
+        <div id="quiz">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="question-card">
+                <div class="question-text" id="question-text"></div>
+                <div class="options" id="options-container"></div>
+            </div>
+        </div>
+
+        <!-- 3. 结果页面 -->
+        <div id="result">
+            <!-- 图片会在这里显示 -->
+            <div id="result-content"></div>
+            <button onclick="location.reload()">再次测试</button>
+        </div>
+    </div>
+
+    <script>
+        // 题目数据
+        const questions = [
+            { text: "在社交场合中，你通常：", options: ["主动与人交流，感到充满活力", "倾向于与少数人深入交谈，或保持安静观察"] },
+            { text: "做决定时，你更依赖：", options: ["逻辑和客观分析", "个人价值观和他人感受"] },
+            { text: "你更倾向于：", options: ["制定计划并严格执行", "保持灵活，随情况调整"] },
+            { text: "获取信息时，你更关注：", options: ["具体事实和细节", "整体模式和潜在可能性"] },
+            { text: "面对压力时，你通常会：", options: ["立即行动解决问题", "先反思再决定如何应对"] },
+            { text: "你更喜欢的工作环境是：", options: ["团队协作，频繁互动", "独立工作，有足够私人空间"] },
+            { text: "当朋友向你倾诉烦恼时，你首先：", options: ["分析问题并提供解决方案", "倾听并表达理解与支持"] },
+            { text: "你更倾向于：", options: ["提前规划假期行程", "随性而行，享受意外惊喜"] },
+            { text: "学习新技能时，你更注重：", options: ["掌握具体步骤和实际应用", "理解背后的原理和概念"] },
+            { text: "在团队中，你通常扮演：", options: ["组织者和决策者", "协调者和支持者"] },
+            { text: "你更喜欢：", options: ["明确的规则和结构", "自由探索和多种可能性"] },
+            { text: "当遇到分歧时，你倾向于：", options: ["坚持自己的观点，用逻辑说服对方", "寻求共识，考虑各方感受"] },
+            { text: "你更擅长：", options: ["处理具体事务和实际问题", "思考抽象概念和未来趋势"] },
+            { text: "你更喜欢：", options: ["完成任务后获得成就感", "探索过程中的新鲜感"] },
+            { text: "你更倾向于：", options: ["直接表达自己的想法", "先思考再谨慎表达"] }
+        ];
+
+        // 英雄数据 - 记得替换 img 属性为你电脑上的图片路径
+        const heroes = {
+            "INTJ": { name: "奥德修斯", img: "Odysseus.jpg", analysis: "你是智慧的奥德修斯！作为特洛伊战争的谋略家，你拥有卓越的战略思维和洞察力。你善于制定长远计划，在复杂环境中保持冷静分析。你的优势在于独立思考和创新能力，但需注意避免过度孤立自己。" },
+            "INTP": { name: "阿基米德", img: "Archimedes.jpg", analysis: "你是理性的阿基米德！作为伟大的数学家和发明家，你拥有强大的逻辑分析能力。你热衷于探索真理，善于解决复杂问题。你的优势在于客观思考和创新能力，但需注意避免过度理论化。" },
+            "ENTJ": { name: "亚历山大", img: "Alexander.jpg", analysis: "你是领袖亚历山大！作为征服欧亚非的帝王，你拥有卓越的领导力和决断力。你善于制定战略并激励他人实现目标。你的优势在于组织能力和远见卓识，但需注意避免过度强势。" },
+            "ENTP": { name: "赫拉克利特", img: "Heraclitus.jpg", analysis: "你是辩者赫拉克利特！作为'晦涩哲学家'，你拥有敏锐的洞察力和创新思维。你善于发现事物本质，挑战传统观念。你的优势在于灵活思考和辩论能力，但需注意避免过度批判。" },
+            "INFJ": { name: "苏格拉底", img: "Socrates.jpg", analysis: "你是智者苏格拉底！作为雅典的'牛虻'，你拥有深刻的洞察力和人文关怀。你善于引导他人思考，追求真理与正义。你的优势在于理解他人和道德判断，但需注意避免过度理想化。" },
+            "INFP": { name: "俄耳甫斯", img: "Orpheus.jpg", analysis: "你是诗人俄耳甫斯！作为用音乐感动冥界的艺术家，你拥有丰富的内心世界和强烈价值观。你善于表达情感，追求理想与美。你的优势在于创造力和同理心，但需注意避免过度敏感。" },
+            "ENFJ": { name: "伯里克利", img: "Pericles.jpg", analysis: "你是领袖伯里克利！作为雅典黄金时代的领导者，你拥有卓越的沟通能力和人文关怀。你善于激励他人，营造和谐氛围。你的优势在于组织协调和人才培养，但需注意避免过度关注他人评价。" },
+            "ENFP": { name: "第欧根尼", img: "Diogenes.jpg", analysis: "你是行者第欧根尼！作为特立独行的哲学家，你充满热情和创造力。你善于发现可能性，激励他人追求理想。你的优势在于适应能力和创新思维，但需注意避免过度分散精力。" },
+            "ISTJ": { name: "梭伦", img: "Solon.jpg", analysis: "你是立法者梭伦！作为雅典的改革家，你拥有强烈的责任感和务实精神。你善于建立秩序，确保事务顺利进行。你的优势在于可靠性和组织能力，但需注意避免过度拘泥规则。" },
+            "ISFJ": { name: "赫斯提亚", img: "Hestia.jpg", analysis: "你是守护者赫斯提亚！作为炉灶女神，你拥有无私的奉献精神和细致关怀。你善于照顾他人，维护和谐环境。你的优势在于忠诚和实际帮助，但需注意避免过度牺牲自我。" },
+            "ESTJ": { name: "吕库古", img: "Lycurgus.jpg", analysis: "你是统帅吕库古！作为斯巴达的立法者，你拥有卓越的执行力和组织能力。你善于建立高效系统，确保目标达成。你的优势在于决策力和责任感，但需注意避免过度控制。" },
+            "ESFJ": { name: "菲迪亚斯", img: "Phidias.jpg", analysis: "你是艺术家菲迪亚斯！作为帕特农神庙的建造者，你拥有出色的社交能力和审美眼光。你善于营造和谐氛围，关注他人需求。你的优势在于协调能力和实际关怀，但需注意避免过度迎合他人。" },
+            "ISTP": { name: "代达罗斯", img: "Daedalus.jpg", analysis: "你是工匠代达罗斯！作为迷宫的建造者，你拥有卓越的实际操作能力和问题解决技巧。你善于应对突发状况，灵活处理实际问题。你的优势在于动手能力和适应性，但需注意避免过度追求刺激。" },
+            "ISFP": { name: "萨福", img: "Sappho.jpg", analysis: "你是诗人萨福！作为莱斯博斯的女诗人，你拥有敏锐的审美和丰富情感。你善于表达内心感受，追求美与和谐。你的优势在于艺术感知和真诚表达，但需注意避免过度情绪化。" },
+            "ESTP": { name: "阿喀琉斯", img: "Achilles.jpg", analysis: "你是勇士阿喀琉斯！作为特洛伊战争的第一勇士，你拥有卓越的行动力和冒险精神。你善于把握当下，果断应对挑战。你的优势在于应变能力和实际效果，但需注意避免过度冲动。" },
+            "ESFP": { name: "阿尔西比亚德斯", img: "Alcibiades.jpg", analysis: "你是明星阿尔西比亚德斯！作为雅典的传奇人物，你拥有非凡的魅力和表现力。你善于享受当下，激励他人参与。你的优势在于社交能力和适应性，但需注意避免过度追求关注。" }
+        };
+
+        let currentQuestion = 0;
+        let answers = [];
+
+        // 开始测试
+        function startTest() {
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('quiz').style.display = 'block';
+            showQuestion();
+        }
+
+        // 显示题目
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').innerText = `${currentQuestion + 1}. ${q.text}`;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerText = opt;
+                div.onclick = () => selectOption(index);
+                optionsContainer.appendChild(div);
+            });
+
+            // 更新进度条
+            const progressPercent = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress').style.width = `${progressPercent}%`;
+        }
+
+        // 选择选项
+        function selectOption(option) {
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, index) => {
+                if (index === option) opt.classList.add('selected');
+                else opt.classList.remove('selected');
+            });
+
+            answers.push(option);
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }, 400);
+        }
+
+        // 计算结果
+        function calculateType() {
+            let E = 0, N = 0, T = 0, J = 0;
+            [0, 5, 14].forEach(i => { if(answers[i] === 0) E++; });
+            [3, 8, 12].forEach(i => { if(answers[i] === 1) N++; });
+            [1, 6, 11].forEach(i => { if(answers[i] === 0) T++; });
+            [2, 7, 13].forEach(i => { if(answers[i] === 0) J++; });
+            return (E >= 2 ? 'E' : 'I') + (N >= 2 ? 'N' : 'S') + (T >= 2 ? 'T' : 'F') + (J >= 2 ? 'J' : 'P');
+        }
+
+        // 显示结果
+        function showResult() {
+            const type = calculateType();
+            const hero = heroes[type];
+            
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+
+            const content = document.getElementById('result-content');
+            content.innerHTML = `
+                <img src="${hero.img}" alt="${hero.name}" class="hero-image">
+                <div class="mbti-badge">MBTI: ${type}</div>
+                <h2 class="hero-name">${hero.name}</h2>
+                <div class="analysis">${hero.analysis}</div>
+            `;
+        }
+    </script>
+</body>
+</html>
